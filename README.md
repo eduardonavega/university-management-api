@@ -7,7 +7,33 @@ REST API for a university, with students, instructors, degrees, classes, grades 
 - Transactions with rollback and parameterised queries
 - Reports: top 3 students, best student per district and enrollments per month
 
-The entity-relationship model is in `docs/data-model.onda.json`, exported from the ONDA modelling tool.
+## Data model
+
+```mermaid
+erDiagram
+    Turma }o--|{ Sala : acontece
+    Pessoa ||--o| Instrutor : "is a"
+    Pessoa ||--o| Estudante : "is a"
+    Instrutor ||--o| IntrutorCordenador : "is a"
+    Instrutor ||--o| InstrutorAssistente : "is a"
+    ADM ||--|{ Pessoa : regista
+    Estudante ||--|{ Inscricao : realiza
+    Curso }|--|{ Cadeira : tem
+    InstrutorAssistente }o--o{ Cadeira : auxilia
+    IntrutorCordenador ||--o{ Cadeira : coordena
+    Estudante ||--|| ContaFinanceira : possui
+    ContaFinanceira ||--|{ Taxa : tem
+    Taxa }|--|| AtividadeExtra : paga
+    Estudante ||--o{ Propina : paga
+    Propina }o--|{ ContaFinanceira : tem
+    Turma }|--|| Cadeira : tem
+    Curso ||--o{ Inscricao : inscreve
+    Estudante ||--o{ Nota : tem
+    Cadeira ||--|{ Nota : tem
+    Estudante }o--o{ AtividadeExtra : pratica
+```
+
+The full model, with attributes, is in `docs/data-model.onda.json`, exported from the ONDA modelling tool.
 
 ## Run
 
