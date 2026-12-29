@@ -33,7 +33,7 @@ erDiagram
     Estudante }o--o{ AtividadeExtra : pratica
 ```
 
-The full model, with attributes, is in `docs/data-model.onda.json`, exported from the ONDA modelling tool.
+The full model, with attributes, is in `docs/data-model.onda.json`, exported from the ONDA modelling tool. The [course report](docs/report.pt.pdf) is in Portuguese.
 
 ## Run
 
